@@ -1,0 +1,40 @@
+--------------------------------------------------------------------------------------------------------------------------------------
+REPARACION DE USB
+
+CUANDO ESTAN BLOQUEADOS CONTRA ESCRITURA, SABEN PRESENTAR PROBLEMAS AL VOLVER A UTILIZARLOS, DE UN SO A OTRO, COMO DE LINUX A WINDOWS.
+NO RECONOCE EL SEGUNDO SO DONDE SE QUIERE USAR EL USB
+SE TIENE QUE QUITAR PRIMERO LOS PERMISOS CONTRA ESCRITURA.
+
+---------
+METODO A)
+---------
+EN WINDOWS SE PUEDE HACER:
+A) CON LINEA DE COMANDOS USANDO LA OPCION DISKPART
+B) C:>DISKPART
+C) LIST DISK------------------------> lista los discos conectados, internos 
+D) SELECT DISK X--------------------> para seleccionar el disco a diagnosticar
+E) ATTRIBUTES DISK X----------------> para revisar las propiedades del disco
+F) ATTRIBUTES DISK CLEAR READONLY---> para quitar las propiedades de solo escritura
+
+---------
+METODO B)
+---------
+LUEGO FORMATEAR EL DISCO
+SI SIGUES EN EL MISMO DISCO SE PROCEDE:
+A) CLEAN-------------------------> limpiar disco
+B) CREATE PARTITION PRIMARY------> crea particion del disco
+C) FORMAT FS=FAT32 QUICK---------> dormatear en formato fat32
+D) ASSIGN------------------------> asignar 
+E) EXIT
+
+---------
+METODO C)
+---------
+SINO FUNCIONA DE ESA MANERA, SE PUEDE DESDE EL ADMINISTRADOR DE EQUIPOS DE WINDOWS:
+A) EN UNA BARRA DE BUSQUEDA: ADMINISTRACION DE EQUIPOS
+B) ADMINISTRACION DE DISCOS
+C) SELECCIONAR EL DISCO QUE NO RECONOCE Y PONER ELIMINAR VOLUMEN
+D) LUEGO VOLVER ASIGNAR UNA LETRA
+
+NOTA: SINO FUNCIONA REALIZAR METODO C Y LUEGO EL METODO B
+-----------------------------------------------------------------------------------------------------------------------------------
